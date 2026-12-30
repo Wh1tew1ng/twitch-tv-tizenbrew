@@ -1,0 +1,30 @@
+{
+  "name": "twitch-tv-tizenbrew",
+  "appName": "Twitch (ad-free)",
+  "version": "1.1.0",
+  "description": "TizenBrew-Modul: Twitch auf Samsung-TVs, in Werbepausen laeuft die Aufzeichnung des Kanals weiter.",
+  "packageType": "mods",
+  "websiteURL": "https://samsung.tv.twitch.tv/",
+  "main": "dist/userScript.js",
+  "keys": [
+    "MediaPlayPause",
+    "MediaPlay",
+    "MediaPause",
+    "MediaStop",
+    "MediaFastForward",
+    "MediaRewind",
+    "MediaTrackNext",
+    "MediaTrackPrevious"
+  ],
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=iife --target=chrome69 --outfile=dist/userScript.js",
+    "check": "es-check es2017 dist/userScript.js --checkFeatures",
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "es-check": "9.9.2",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.63.0"
+  }
+}
